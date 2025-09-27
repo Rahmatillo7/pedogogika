@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if post %}✏️ Postni tahrirlash{% else %}➕ Yangi post qo‘shish{% endif %}
+{% endblock %}
+
+{% block content %}
+<div style="max-width:700px; margin:0 auto; padding:20px;">
+    <h2>
+        {% if post %}
+            ✏️ Postni tahrirlash
+        {% else %}
+            ➕ Yangi post qo‘shish
+        {% endif %}
+    </h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-primary">
+            💾 Saqlash
+        </button>
+        <a href="{% url 'home' %}" class="btn btn-secondary">
+            🔙 Orqaga
+        </a>
+    </form>
+</div>
+{% endblock %}

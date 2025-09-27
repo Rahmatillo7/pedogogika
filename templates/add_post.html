@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Yangi post qo‘shish{% endblock %}
+
+{% block content %}
+<h2>Yangi post qo‘shish</h2>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Saqlash</button>
+</form>
+{% endblock %}

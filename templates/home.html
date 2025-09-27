@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Bosh sahifa{% endblock %}
+
+{% block content %}
+
+<!-- 🌈 Fon animatsiyasi -->
+<style>
+body {
+  background: linear-gradient(-45deg, #1abc9c, #3498db, #9b59b6, #e74c3c);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+</style>
+
+<!-- 👋 Login qilgan foydalanuvchiga salomlashuv -->
+{% if request.user.is_authenticated %}
+<div id="welcomeModal" style="
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+    z-index: 9999;
+    text-align: center;
+    display: none;
+    max-width: 400px;
+    font-family: 'Segoe UI', sans-serif;
+">
+    <h2 style="margin-bottom:15px; color:#00796b;">👋 Hush kelibsiz, {{ request.user.first_name|default:request.user.username }}!</h2>
+    <p style="color:#555; font-size:16px;">Siz tizimga muvaffaqiyatli kirdingiz. Yaxshi kayfiyat tilaymiz!</p>
+    <button onclick="document.getElementById('welcomeModal').style.display='none'" style="
+        margin-top: 15px;
+        padding: 8px 16px;
+        background: #00796b;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 14px;
+    ">Yopish</button>
+</div>
+
+<script>
+    window.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('welcomeModal').style.display = 'block';
+    });
+</script>
+{% endif %}
+
+<!-- 🔐 Login qilmagan foydalanuvchiga eslatma -->
+{% if not request.user.is_authenticated %}
+<div id="loginReminderModal" style="
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+    z-index: 9999;
+    text-align: center;
+    display: none;
+    max-width: 400px;
+    font-family: 'Segoe UI', sans-serif;
+">
+    <h2 style="margin-bottom:15px; color:#2c3e50;">🔐 Tizimga kirmagansiz</h2>
+    <p style="color:#555; font-size:16px;">Dostim, to‘liq imkoniyatlardan foydalanish uchun iltimos tizimga kiring. Biz sizni kutyapmiz 😊</p>
+
+    <a href="{% url 'login' %}" style="
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #3498db;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transition: background 0.3s;
+    " onmouseover="this.style.background='#2980b9'" onmouseout="this.style.background='#3498db'">
+        🔑 Login sahifasiga o‘tish
+    </a>
+
+    <br>
+    <button onclick="document.getElementById('loginReminderModal').style.display='none'" style="
+        margin-top: 15px;
+        padding: 8px 16px;
+        background: #ecf0f1;
+        color: #2c3e50;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 14px;
+    ">Yopish</button>
+</div>
+
+<script>
+    window.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('loginReminderModal').style.display = 'block';
+    });
+</script>
+{% endif %}
+
+<!-- 📌 Postlar bo‘limi -->
+<div style="text-align:center; padding: 20px;">
+    <h1>📌 So‘nggi qo‘shilgan postlar</h1>
+    <p>Bu yerda blogingizdagi oxirgi postlar avtomatik chiqariladi. 🚀</p>
+</div>
+
+{% if posts %}
+    <div class="posts" style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+    ">
+<!-- 📧 Soddaroq email havola bo‘limi -->
+<div style="text-align: center; margin-top: 30px;">
+  <p>Do‘stingizga ro‘yxatdan o‘tish havolasini yubormoqchimisiz?</p>
+  <a href="mailto:?subject=Ro‘yxatdan o‘tish&body=Salom! Men bu saytga ro‘yxatdan o‘tdim. Sen ham qiziqasan deb o‘ylayman. Havola: https://example.com/signup" style="
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    font-family: sans-serif;
+    display: inline-block;
+  ">
+    📤 Email orqali yuborish
+  </a>
+</div>
+
+
+        {% for post in posts %}
+            <div class="post-card" style="
+                background: rgba(255,255,255,0.9);
+                padding: 10px;
+                border-radius: 1px;
+                box-shadow: 0 6px 10px rgba(0,0,0,0.1);
+                transition: transform 0.3s, box-shadow 0.3s;
+                cursor: pointer;
+            " onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 12px 25px rgba(0,0,0,0.15)';"
+               onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 6px 18px rgba(0,0,0,0.1)';"
+            >
+                {% if post.image %}
+                    <img src="{{ post.image.url }}" alt="{{ post.title }}" style="
+                        width: 100%;
+                        height: 150px;
+                        object-fit: cover;
+                        border-radius: 4px;
+                        margin-bottom: 2px;
+                    ">
+                {% endif %}
+
+                <h3>{{ post.title }}</h3>
+                <p>{{ post.excerpt_text|truncatewords:20 }}</p>
+                <small>{{ post.published_at|date:"d M Y H:i" }}</small><br>
+
+                <a href="{% url 'blog:post_detail' post.pk %}" style="
+                    display: inline-block;
+                    margin-top: 8px;
+                    color: #1abc9c;
+                    font-weight: bold;
+                    text-decoration: none;
+                    transition: color 0.3s;
+                ">📖 Batafsil o‘qish</a>
+
+                {% if request.user.is_authenticated and request.user.is_superuser %}
+                    <div style="margin-top: 15px;">
+                        <a href="{% url 'blog:post_update' post.pk %}" style="
+                            margin-right: 10px;
+                            color: #f39c12;
+                            font-weight: bold;
+                            text-decoration: none;
+                        ">✏️ Tahrirlash</a>
+
+                        <a href="{% url 'blog:post_delete' post.pk %}" style="
+                            color: #e74c3c;
+                            font-weight: bold;
+                            text-decoration: none;
+                        " onclick="return confirm('❗ Rostdan ham bu postni o‘chirmoqchimisiz?')">🗑 O‘chirish</a>
+                    </div>
+
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p style="text-align:center; margin-top:30px; font-style:italic;">Hozircha postlar mavjud emas.</p>
+{% endif %}
+{% endblock %}

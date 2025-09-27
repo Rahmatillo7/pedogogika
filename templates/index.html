@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Bosh sahifa{% endblock %}
+
+{% block content %}
+<div style="text-align:center; padding: 20px;">
+    <h1>📌 So‘nggi qo‘shilgan postlar</h1>
+    <p>Bu yerda blogingizdagi oxirgi postlar avtomatik chiqariladi. 🚀</p>
+</div>
+
+{% if posts %}
+    <div class="posts" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px;">
+        {% for post in posts %}
+            <div style="background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.1);">
+
+                {% if post.image %}
+                    <img src="{{ post.image.url }}" alt="{{ post.title }}" style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;">
+                {% endif %}
+
+                <h3>{{ post.title }}</h3>
+                <p>{{ post.excerpt_text|truncatewords:20 }}</p>
+                <small>{{ post.published_at|date:"d M Y H:i" }}</small><br>
+
+                <!-- 📖 Batafsil o‘qish -->
+            <a href="{% url 'blog:post_detail' post.pk %}">📖 Batafsil o‘qish</a>
+                    display: inline-block;
+                    color: #1abc9c;
+                    font-weight: bold;
+                    text-decoration: none;
+                    margin-top: 10px;
+
+                <!-- 🔐 Faqat admin foydalanuvchiga: Tahrirlash va O‘chirish -->
+                {% if user.is_authenticated and user.is_superuser %}
+    <div style="margin-top: 15px; display: flex; gap: 10px; justify-content: center;">
+        <!-- ✏️ Tahrirlash -->
+        <a href="{% url 'blog:post_update' post.pk %}" style="
+            flex: 1;
+            background: linear-gradient(45deg, #f39c12, #f1c40f);
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        " onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+            ✏️ Tahrirlash
+        </a>
+
+        <!-- 🗑 O‘chirish -->
+        <a href="{% url 'blog:post_delete' post.pk %}" style="
+            flex: 1;
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        " onclick="return confirm('Postni o‘chirmoqchimisiz?')"
+          onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+            🗑 O‘chirish
+        </a>
+    </div>
+{% endif %}
+
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p style="text-align: center; margin-top: 30px; font-style: italic;">Hozircha postlar mavjud emas.</p>
+{% endif %}
+{% endblock %}

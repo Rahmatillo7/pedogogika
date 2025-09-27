@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Ro'yxatdan o'tish
+{% endblock %}
+
+{% block content %}
+    <div class="container mt-4">
+        <h1>Ro'yxatdan o'tish</h1>
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn btn-success">Ro'yxatdan o'tish</button>
+        </form>
+    </div>
+{% endblock %}

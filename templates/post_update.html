@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Postni tahrirlash{% endblock %}
+
+{% block content %}
+<div style="max-width:700px; margin:40px auto; background:#fff; padding:20px; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.1);">
+    <h2 style="margin-bottom:20px; text-align:center;">✏️ Postni tahrirlash</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" style="
+            background:#1abc9c;
+            color:#fff;
+            border:none;
+            padding:10px 20px;
+            border-radius:8px;
+            cursor:pointer;
+            font-weight:bold;
+        ">💾 Saqlash</button>
+
+<a href="{% url 'blog:post_detail' post.pk %}">Bekor qilish</a>
+            display:inline-block;
+            margin-left:15px;
+            text-decoration:none;
+            color:#3498db;
+            font-weight:bold;
+    </form>
+</div>
+{% endblock %}
